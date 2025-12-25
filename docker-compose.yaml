@@ -1,0 +1,24 @@
+services:
+  redis:
+    image: redis:8
+    container_name: ratelimiting-redis
+    restart: always
+    networks:
+      - ratelimiting-demo
+  api:
+    build:
+      context: .
+    env_file:
+      - .env
+    image: ratelimiting-api
+    container_name: ratelimiting-api
+    ports:
+    - 5000:5000
+    restart: always
+    depends_on:
+      - redis
+    networks:
+      - ratelimiting-demo
+networks:
+  ratelimiting-demo:
+    driver: bridge
